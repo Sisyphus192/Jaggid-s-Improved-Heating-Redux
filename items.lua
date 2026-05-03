@@ -328,6 +328,13 @@ PlaceObj('ModItemChangeProp', {
 	'TargetValue', 90000,
 }),
 PlaceObj('ModItemChangeProp', {
+	'name', "Campfire_LightRadius",
+	'TargetClass', "BuildingCompositeDef",
+	'TargetId', "Campfire",
+	'TargetProp', "LightRadius",
+	'TargetValue', 6000,
+}),
+PlaceObj('ModItemChangeProp', {
 	'name', "Campfire_construction_cost",
 	'TargetClass', "BuildingCompositeDef",
 	'TargetId', "Campfire",
@@ -380,6 +387,13 @@ PlaceObj('ModItemChangeProp', {
 	'TargetId', "Campfire_ScrapMetal",
 	'TargetProp', "PowerTemperature",
 	'TargetValue', 90000,
+}),
+PlaceObj('ModItemChangeProp', {
+	'name', "Campfire_ScrapMetal_LightRadius",
+	'TargetClass', "BuildingCompositeDef",
+	'TargetId', "Campfire_ScrapMetal",
+	'TargetProp', "LightRadius",
+	'TargetValue', 6000,
 }),
 PlaceObj('ModItemChangeProp', {
 	'name', "Campfire_ScrapMetal_construction_cost",
@@ -570,6 +584,13 @@ PlaceObj('ModItemChangeProp', {
 	'TargetId', "AirConditioner",
 	'TargetProp', "RadiationRange",
 	'TargetValue', 18000,
+}),
+PlaceObj('ModItemChangeProp', {
+	'name', "AirConditioner_PowerOutput",
+	'TargetClass', "BuildingCompositeDef",
+	'TargetId', "AirConditioner",
+	'TargetProp', "PowerOutput",
+	'TargetValue', 7500,
 }),
 
 ----------------------------------------------------------------------
