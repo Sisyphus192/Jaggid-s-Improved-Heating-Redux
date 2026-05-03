@@ -13,7 +13,7 @@ The original mod has not been updated since 2023-11-16. Two small descriptions r
 
 Jaggid has authorized publishing a maintained fork rather than letting these stay broken.
 
-All gameplay tuning, building stats, and design are Jaggid Edje's. This fork only fixes description bugs — see [`CHANGELOG.md`](CHANGELOG.md) for the per-version list.
+All gameplay tuning, building stats, and design are Jaggid Edje's. This fork fixes the two description bugs above and (since `1.08-086`) ships the same gameplay changes via a composition-safe architecture so it stops fighting other mods that touch the same buildings — see [`CHANGELOG.md`](CHANGELOG.md) for the per-version list.
 
 ## Installation
 
@@ -24,17 +24,20 @@ All gameplay tuning, building stats, and design are Jaggid Edje's. This fork onl
    (Windows path; on Linux/Proton, `~/.steam/steam/steamapps/compatdata/1324130/pfx/drive_c/users/steamuser/AppData/Roaming/Stranded - Alien Dawn/Mods/`.)
 2. Enable **Jaggid's Improved Heating - Redux** in the in-game Mod Manager.
 
-The mod has no required dependencies.
+### Required dependency
+
+- **[SAD_CommonLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3115193939)** (Steam Workshop). Provides the `ModItemChangeProp` and `AddBuildingComponent` helpers this mod uses to compose with vanilla and other mods. The Mod Manager will warn if it's missing.
 
 ## Compatibility notes
 
-- **Class-replacement collision risk.** This mod fully redefines 12 vanilla building classes via `UndefineClass` + `DefineClass` (inherited from Jaggid's original). Any other mod that touches the same classes via `AppendClass` or its own redefinition will collide; whichever loads last wins. If your colony's fireplaces, stoves, campfires, torches, electric heater, electric fan, air conditioner, or either cookstove behave oddly, suspect a load-order conflict with another building mod.
+- **Composition-safe** (since `1.08-086`). The mod ships its gameplay tweaks as `ModItemChangeProp` entries that touch only the properties it actually wants to change (heat radiation, fuel type, campfire cost / refuel timing, sub-menu placement), and uses SAD_CommonLib's `AddBuildingComponent` to attach the cookstove heat component. Other mods touching the same buildings via `AppendClass` or their own `ModItemChangeProp` entries should compose cleanly — load order no longer flips the outcome the way the original `UndefineClass` + `DefineClass` pattern did.
 - **Achievements.** Subscribers playing this mod still earn Steam achievements normally.
 
 ## Credits
 
 - **Jaggid Edje** — original mod, all gameplay/content design.
 - **Sisyphus192** — bug fixes and maintenance for this fork.
+- **injto4ka and the SAD modding community** — [SAD_CommonLib](https://gitlab.com/injto4ka/sad_commonlib), which provides the `ModItemChangeProp` / `AddBuildingComponent` composition primitives this fork now relies on.
 
 ## License
 
