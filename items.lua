@@ -577,7 +577,7 @@ PlaceObj('ModItemChangeProp', {
 ----------------------------------------------------------------------
 
 PlaceObj('ModItemChangeProp', {
-	'name', "Wood",
+	'name', "Wood_FuelDescription",
 	'TargetClass', "Resource",
 	'TargetId', "Wood",
 	'TargetProp', "FuelDescription",
