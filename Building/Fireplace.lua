@@ -1,0 +1,85 @@
+UndefineClass('Fireplace')
+DefineClass.Fireplace = {
+	__parents = { "StoveBase", "HeatSourceComponent", "LightingComponent", "ProductionDeviceComponent", "ResConsumerDeviceComponent" },
+	__generated_by_class = "ModItemBuildingCompositeDef",
+
+
+	object_class = "StoveBase",
+	unload_anim_hands = "standing_DropDown_Hands",
+	unload_anim_wood = "standing_PutIn_Wood",
+	load_anim_hands = "standing_PickUp_Hands",
+	BuildMenuCategory = "sub_Fireplaces",
+	display_name = T(893042235031, --[[ModItemBuildingCompositeDef Fireplace display_name]] "Stone Fireplace"),
+	description = T(336959175503, --[[ModItemBuildingCompositeDef Fireplace description]] "Used for the cooking of <color TextEmphasis>Quick meals</color><image 'UI/Icons/Resources/res_food' 1100>. Increases the temperature while burning."),
+	menu_display_name = T(741355052482, --[[ModItemBuildingCompositeDef Fireplace menu_display_name]] "Stone Fireplace"),
+	BuildMenuIcon = "UI/Icons/Build Menu/fireplace",
+	BuildMenuPos = 11,
+	display_name_pl = T(431427359485, --[[ModItemBuildingCompositeDef Fireplace display_name_pl]] "Stone fireplaces"),
+	display_name_short = T(558637118061, --[[ModItemBuildingCompositeDef Fireplace display_name_short]] "Fireplace"),
+	entity = "Fireplace",
+	labels = {
+		"BerserkTargets",
+	},
+	update_interval = 1000,
+	can_turn_off = true,
+	turn_on_text = T(631376489778, --[[ModItemBuildingCompositeDef Fireplace turn_on_text |gender-variants]] "Start fire"),
+	turn_off_text = T(282048973261, --[[ModItemBuildingCompositeDef Fireplace turn_off_text |gender-variants]] "Extinguish"),
+	construction_cost = PlaceObj('ConstructionCost', {
+		Sticks = 3000,
+		Stone = 30000,
+		Wood = 3000,
+	}),
+	construction_points = 20000,
+	custom_constr_rules = {
+		PlaceObj('AlignToWallConstructionRule', nil),
+	},
+	upgrade_label = "Fireplace",
+	lock_block_box = box(-600, -1800, 0, 600, 600, 1400),
+	working_during_construction = true,
+	ConstructionColorGetter = function (self)
+		return Region.RockColor
+	end,
+	FinalColorGetter = function (self)
+		return Region.RockColor
+	end,
+	turning_on_text = T(261472865123, --[[ModItemBuildingCompositeDef Fireplace turning_on_text]] "Waiting to be ignited"),
+	turning_off_text = T(286178069410, --[[ModItemBuildingCompositeDef Fireplace turning_off_text]] "Waiting to be extinguished"),
+	show_name_in_direct_order = false,
+	turn_on_icon = "UI/Icons/Infopanels/common_ignite",
+	turn_off_icon = "UI/Icons/Infopanels/common_extinguish",
+	turn_on_description = T(924814439711, --[[ModItemBuildingCompositeDef Fireplace turn_on_description]] "Task the survivors to reignite the fire."),
+	turn_off_description = T(502194281436, --[[ModItemBuildingCompositeDef Fireplace turn_off_description]] "Task the survivors to extinguish the fire, saving the remaining fuel."),
+	turn_on_anim = "standing_IgniteTorch",
+	turn_off_anim = "standing_IgniteTorch",
+	attack_attraction = 5,
+	enable_overlay_on_placement = {
+		RoomsOverlay = true,
+	},
+	chimney_ents = {
+		"Fireplace_Chimney_01",
+		"Fireplace_Chimney_02",
+	},
+	chimney_end_ent = "Fireplace_Chimney_03",
+	chimney_type = "Fireplace",
+	HeatSourceComponent = true,
+	LightingComponent = true,
+	ProductionDeviceComponent = true,
+	ResConsumerDeviceComponent = true,
+	PowerOutput = 4000,
+	PowerTemperature = 90000,
+	RadiationTemperature = 15000,
+	RadiationRange = 8000,
+	LightSpot = "Cauldron",
+	LightRadius = 3000,
+	LightFov = 10800,
+	LightDirection = point(4096, 0, 0),
+	interfaces = {
+		"CauldronInterface",
+	},
+	res_consumed = "Wood",
+	res_stored = 4000,
+	res_operate_time = 3840000,
+	res_request_threshold = 25,
+	res_start_fueled = true,
+}
+
