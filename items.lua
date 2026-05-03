@@ -1,4 +1,8 @@
 return {
+PlaceObj('ModItemCode', {
+	'name', "Components",
+	'CodeFileName', "Code/Components.lua",
+}),
 PlaceObj('ModItemBuildMenuCategory', {
 	BuildMenuCategory = "Temperature",
 	BuildMenuIcon = "UI/Icons/Build Menu/Categories/fireplaces",
@@ -7,12 +11,8 @@ PlaceObj('ModItemBuildMenuCategory', {
 	display_name = T(544444953743, --[[ModItemBuildMenuCategory sub_Fireplaces display_name]] "Heating"),
 	id = "sub_Fireplaces",
 	menu_description = T(639750790118, --[[ModItemBuildMenuCategory sub_Fireplaces menu_description]] "Increases the temperature while burning fuel or electricity.	"),
+	save_in = "Mod/jaggids_improved_heating_redux",
 }),
-
-----------------------------------------------------------------------
--- Mod-added buildings (not vanilla overrides; ship as full defs)
-----------------------------------------------------------------------
-
 PlaceObj('ModItemBuildingCompositeDef', {
 	BuildMenuCategory = "sub_WallTorches",
 	BuildMenuIcon = "UI/Icons/Build Menu/wall_torch_metal",
@@ -71,6 +71,7 @@ PlaceObj('ModItemBuildingCompositeDef', {
 	res_request_threshold = 33,
 	res_start_fueled = true,
 	res_stored = 3000,
+	save_in = "Mod/jaggids_improved_heating_redux",
 	turn_off_anim = "standing_IgniteTorch",
 	turn_off_description = T(401468565543, --[[ModItemBuildingCompositeDef Torch_Metal turn_off_description]] "Task the survivors to extinguish the torch, saving the remaining fuel."),
 	turn_off_icon = "UI/Icons/Infopanels/common_extinguish",
@@ -141,6 +142,7 @@ PlaceObj('ModItemBuildingCompositeDef', {
 	res_request_threshold = 33,
 	res_start_fueled = true,
 	res_stored = 3000,
+	save_in = "Mod/jaggids_improved_heating_redux",
 	turn_off_anim = "standing_IgniteTorch",
 	turn_off_description = T(958801788274, --[[ModItemBuildingCompositeDef Torch_Wood turn_off_description]] "Task the survivors to extinguish the torch, saving the remaining fuel."),
 	turn_off_icon = "UI/Icons/Infopanels/common_extinguish",
@@ -206,32 +208,9 @@ PlaceObj('ModItemBuildingCompositeDef', {
 	lock_block_box = box(-300, -300, 0, 300, 300, 1400),
 	object_class = "Building",
 	realtime_working_anim = true,
+	save_in = "Mod/jaggids_improved_heating_redux",
 	update_interval = 5000,
 }),
-
-----------------------------------------------------------------------
--- Vanilla overrides via ModItemChangeProp (composition-safe)
---
--- Each ChangeProp targets BuildingCompositeDef and touches only the
--- properties this mod actually wants to change, leaving everything
--- else (entity, animations, display strings, components, etc.) at
--- whatever the vanilla / other-mod stack has set.
---
--- Property categories we ship:
---   * Heat radiation (RadiationRange, RadiationTemperature,
---     PowerOutput, PowerTemperature) -- the "Improved Heating" core.
---   * Fuel type (res_consumed) -- Fireplaces switched Sticks -> Wood.
---   * Construction cost / refuel timing -- Campfire rebalancing.
---   * BuildMenuCategory -- moves ElectricHeater + Stove_Metal into
---     the mod's new "Heating" sub-menu.
---   * description -- IH-C cookstove tooltip clarification.
---
--- HeatSourceComponent injection for the cookstoves is handled by
--- AddBuildingComponent in Code/Components.lua (composes via
--- AppendClass, doesn't fight other mods).
-----------------------------------------------------------------------
-
--- Fireplace ----------------------------------------------------------
 PlaceObj('ModItemChangeProp', {
 	'name', "Fireplace_RadiationRange",
 	'TargetClass', "BuildingCompositeDef",
@@ -267,8 +246,6 @@ PlaceObj('ModItemChangeProp', {
 	'TargetProp', "res_consumed",
 	'TargetValue', "Wood",
 }),
-
--- Fireplace_Bricks ---------------------------------------------------
 PlaceObj('ModItemChangeProp', {
 	'name', "Fireplace_Bricks_RadiationRange",
 	'TargetClass', "BuildingCompositeDef",
@@ -304,8 +281,6 @@ PlaceObj('ModItemChangeProp', {
 	'TargetProp', "res_consumed",
 	'TargetValue', "Wood",
 }),
-
--- Campfire -----------------------------------------------------------
 PlaceObj('ModItemChangeProp', {
 	'name', "Campfire_RadiationRange",
 	'TargetClass', "BuildingCompositeDef",
@@ -365,8 +340,6 @@ PlaceObj('ModItemChangeProp', {
 	'TargetProp', "res_request_threshold",
 	'TargetValue', 33,
 }),
-
--- Campfire_ScrapMetal ------------------------------------------------
 PlaceObj('ModItemChangeProp', {
 	'name', "Campfire_ScrapMetal_RadiationRange",
 	'TargetClass', "BuildingCompositeDef",
@@ -426,9 +399,6 @@ PlaceObj('ModItemChangeProp', {
 	'TargetProp', "res_request_threshold",
 	'TargetValue', 33,
 }),
-
--- CookStove_Electric -------------------------------------------------
--- HeatSourceComponent injected via Code/Components.lua.
 PlaceObj('ModItemChangeProp', {
 	'name', "CookStove_Electric_RadiationRange",
 	'TargetClass', "BuildingCompositeDef",
@@ -462,11 +432,8 @@ PlaceObj('ModItemChangeProp', {
 	'TargetClass', "BuildingCompositeDef",
 	'TargetId', "CookStove_Electric",
 	'TargetProp', "description",
-	'TargetValue', T(390748434940, --[[ModItemBuildingCompositeDef CookStove_Electric description]] "Used for cooking of <color TextEmphasis>Quick, Tasty and Chef's meals</color><image 'UI/Icons/Resources/res_food' 1100>. Increases the temperature while working."),
+	'TargetValue', T(390748434940, "Used for cooking of <color TextEmphasis>Quick, Tasty and Chef's meals</color><image 'UI/Icons/Resources/res_food' 1100>. Increases the temperature while working."),
 }),
-
--- CookStove_ScrapMetal -----------------------------------------------
--- HeatSourceComponent injected via Code/Components.lua.
 PlaceObj('ModItemChangeProp', {
 	'name', "CookStove_ScrapMetal_RadiationRange",
 	'TargetClass', "BuildingCompositeDef",
@@ -500,10 +467,8 @@ PlaceObj('ModItemChangeProp', {
 	'TargetClass', "BuildingCompositeDef",
 	'TargetId', "CookStove_ScrapMetal",
 	'TargetProp', "description",
-	'TargetValue', T(841294761358, --[[ModItemBuildingCompositeDef CookStove_ScrapMetal description]] "Used for cooking of <color TextEmphasis>Quick, Tasty and Chef's meals</color><image 'UI/Icons/Resources/res_food' 1100>. Increases the temperature while burning."),
+	'TargetValue', T(841294761358, "Used for cooking of <color TextEmphasis>Quick, Tasty and Chef's meals</color><image 'UI/Icons/Resources/res_food' 1100>. Increases the temperature while burning."),
 }),
-
--- Stove_Metal --------------------------------------------------------
 PlaceObj('ModItemChangeProp', {
 	'name', "Stove_Metal_BuildMenuCategory",
 	'TargetClass', "BuildingCompositeDef",
@@ -539,8 +504,6 @@ PlaceObj('ModItemChangeProp', {
 	'TargetProp', "PowerTemperature",
 	'TargetValue', 90000,
 }),
-
--- ElectricHeater -----------------------------------------------------
 PlaceObj('ModItemChangeProp', {
 	'name', "ElectricHeater_BuildMenuCategory",
 	'TargetClass', "BuildingCompositeDef",
@@ -576,8 +539,6 @@ PlaceObj('ModItemChangeProp', {
 	'TargetProp', "PowerTemperature",
 	'TargetValue', 90000,
 }),
-
--- AirConditioner -----------------------------------------------------
 PlaceObj('ModItemChangeProp', {
 	'name', "AirConditioner_RadiationRange",
 	'TargetClass', "BuildingCompositeDef",
@@ -592,11 +553,6 @@ PlaceObj('ModItemChangeProp', {
 	'TargetProp', "PowerOutput",
 	'TargetValue', 7500,
 }),
-
-----------------------------------------------------------------------
--- Other mod-added entries
-----------------------------------------------------------------------
-
 PlaceObj('ModItemChangeProp', {
 	'name', "Wood_FuelDescription",
 	'TargetClass', "Resource",
@@ -632,5 +588,6 @@ PlaceObj('ModItemRecipe', {
 	Unfinished = true,
 	comment = "Sticks(25)",
 	id = "Sticks25",
+	save_in = "Mod/jaggids_improved_heating_redux",
 }),
 }
