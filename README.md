@@ -6,14 +6,9 @@ The mod tunes 12 vanilla heating, cooking, and lighting buildings — fireplaces
 
 ## Why this fork exists
 
-The original mod has not been updated since 2023-11-16. Two small descriptions read poorly in-game:
+The original mod has not been updated since 2023-11-16. A handful of small in-game description bugs were never addressed, and Jaggid has authorized publishing a maintained fork rather than letting them stay broken.
 
-1. The Electric Fan tooltip says *"Decreases the temperature in 0 m radius"* — a placeholder that never got the actual radius filled in.
-2. The two cookstoves don't mention their heat-radiation feature in their tooltips, even though the mod page advertises it. Players (per the Workshop comments) have hit this confusion: "my cookstove isnt making heat" turned out to mean they couldn't see in-game that it was working.
-
-Jaggid has authorized publishing a maintained fork rather than letting these stay broken.
-
-All gameplay tuning, building stats, and design are Jaggid Edje's. This fork fixes the two description bugs above and (since `1.08-086`) ships the same gameplay changes via a composition-safe architecture so it stops fighting other mods that touch the same buildings — see [`CHANGELOG.md`](CHANGELOG.md) for the per-version list.
+All gameplay tuning, building stats, and design are Jaggid Edje's. This fork fixes the description bugs and (since `1.08`) ships the same gameplay changes via a composition-safe architecture so it stops fighting other mods that touch the same buildings — see [`CHANGELOG.md`](CHANGELOG.md) for the per-version list.
 
 ## Installation
 
