@@ -120,7 +120,7 @@ PlaceObj('ModItemBuildingCompositeDef', {
 	deconstruction_output = PlaceObj('ConstructionCost', {
 		ScrapMetal = 20000,
 	}),
-	description = T(390748434940, --[[ModItemBuildingCompositeDef CookStove_Electric description]] "Used for cooking of <color TextEmphasis>Quick, Tasty and Chef's meals</color><image 'UI/Icons/Resources/res_food' 1100>."),
+	description = T(390748434940, --[[ModItemBuildingCompositeDef CookStove_Electric description]] "Used for cooking of <color TextEmphasis>Quick, Tasty and Chef's meals</color><image 'UI/Icons/Resources/res_food' 1100>. Increases the temperature while working."),
 	display_name = T(247685957596, --[[ModItemBuildingCompositeDef CookStove_Electric display_name]] "El. Cook stove"),
 	display_name_pl = T(787078584274, --[[ModItemBuildingCompositeDef CookStove_Electric display_name_pl]] "El. Cook stoves"),
 	enable_overlay_on_placement = {
@@ -572,7 +572,7 @@ PlaceObj('ModItemBuildingCompositeDef', {
 	deconstruction_output = PlaceObj('ConstructionCost', {
 		ScrapMetal = 10000,
 	}),
-	description = T(841294761358, --[[ModItemBuildingCompositeDef CookStove_ScrapMetal description]] "Used for cooking of <color TextEmphasis>Quick, Tasty and Chef's meals</color><image 'UI/Icons/Resources/res_food' 1100>."),
+	description = T(841294761358, --[[ModItemBuildingCompositeDef CookStove_ScrapMetal description]] "Used for cooking of <color TextEmphasis>Quick, Tasty and Chef's meals</color><image 'UI/Icons/Resources/res_food' 1100>. Increases the temperature while burning."),
 	display_name = T(231259913450, --[[ModItemBuildingCompositeDef CookStove_ScrapMetal display_name]] "Cook stove"),
 	display_name_pl = T(656732760876, --[[ModItemBuildingCompositeDef CookStove_ScrapMetal display_name_pl]] "Cook stoves"),
 	enable_overlay_on_placement = {
