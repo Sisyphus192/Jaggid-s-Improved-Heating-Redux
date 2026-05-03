@@ -780,7 +780,7 @@ PlaceObj('ModItemBuildingCompositeDef', {
 	deconstruction_output = PlaceObj('ConstructionCost', {
 		ScrapMetal = 5000,
 	}),
-	description = T(846829817086, --[[ModItemBuildingCompositeDef ElectricFan description]] "Decreases the temperature in 0 m radius. Increases overall room temperature in the process."),
+	description = T(846829817086, --[[ModItemBuildingCompositeDef ElectricFan description]] "Decreases the temperature in a 6 m radius. Increases overall room temperature in the process."),
 	display_name = T(791260800554, --[[ModItemBuildingCompositeDef ElectricFan display_name]] "Fan"),
 	display_name_pl = T(743308165855, --[[ModItemBuildingCompositeDef ElectricFan display_name_pl]] "Fans"),
 	enable_overlay_on_placement = {
