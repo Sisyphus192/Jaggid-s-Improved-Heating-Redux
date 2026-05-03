@@ -7,7 +7,6 @@ return PlaceObj('ModDef', {
 		PlaceObj('ModDependency', {
 			'id', "sad_commonlib",
 			'title', "SAD_CommonLib",
-			'required', true,
 			'version_major', 1,
 			'version_minor', 15,
 		}),
@@ -16,7 +15,7 @@ return PlaceObj('ModDef', {
 	'author', "Jaggid Edje (Redux maintained by Sisyphus192)",
 	'version_major', 1,
 	'version_minor', 8,
-	'version', 87,
+	'version', 88,
 	'lua_revision', 233360,
 	'saved_with_revision', 373414,
 	'code', {
@@ -26,8 +25,8 @@ return PlaceObj('ModDef', {
 		"Building/ElectricFan.lua",
 	},
 	'has_data', true,
-	'saved', 1777783871,
-	'code_hash', -3474637920083987648,
+	'saved', 1777784997,
+	'code_hash', 1282973303887052146,
 	'screenshot1', "Mod/jaggids_improved_heating_redux/Images/Heaters_large.png",
 	'steam_id', "3718915343",
 	'TagGameplay', true,
